@@ -1,0 +1,1007 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Bliss Cakkery | Premium Eggless Bakery Delhi</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- PREMIUM VARIABLES (Royal Ivory & Ethereal Theme) --- */
+        :root {
+            --bg-cream: #FFFCF8;
+            --bg-blush: #F9F6F0;
+            --accent-gold: #D4AF37;
+            --text-dark: #1A1A1A;
+            --text-light: #5A5A5A;
+            --gold-accent: #B89053;
+            --white: #FFFFFF;
+            --shadow-soft: 0 15px 40px rgba(26, 26, 26, 0.04);
+            --shadow-hover: 0 20px 50px rgba(26, 26, 26, 0.08);
+            --transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+
+        /* --- RESET & TYPOGRAPHY --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-cream);
+            color: var(--text-dark);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, .serif {
+            font-family: 'Playfair Display', serif;
+            font-weight: 500;
+            color: var(--text-dark);
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        section {
+            padding: 100px 0;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-header h2 {
+            font-size: 2.8rem;
+            margin-bottom: 15px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-header p {
+            color: var(--text-light);
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* --- BUTTONS --- */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px 36px;
+            border-radius: 50px;
+            font-weight: 500;
+            font-size: 1rem;
+            letter-spacing: 0.5px;
+            transition: var(--transition);
+            cursor: pointer;
+            border: 1px solid transparent;
+        }
+
+        .btn-primary {
+            background-color: var(--text-dark);
+            color: var(--bg-cream);
+            box-shadow: 0 8px 25px rgba(26, 26, 26, 0.15);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--accent-gold);
+            color: var(--white);
+            transform: translateY(-3px);
+            box-shadow: 0 12px 30px rgba(212, 175, 55, 0.3);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--text-dark);
+            border-color: var(--text-dark);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--text-dark);
+            color: var(--bg-cream);
+        }
+
+        /* --- NAVIGATION (Clean Glassmorphism) --- */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 20px 0;
+            background: rgba(255, 252, 248, 0.7);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(26, 26, 26, 0.05);
+            transition: var(--transition);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            color: var(--text-dark);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            font-size: 0.95rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-light);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-gold);
+        }
+
+        .hamburger {
+            display: none;
+            cursor: pointer;
+            font-size: 1.5rem;
+            color: var(--text-dark);
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding-top: 80px;
+            background: var(--bg-blush);
+            overflow: hidden;
+        }
+
+        .hero-bg-img {
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 55%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 0 0 0 40%;
+            opacity: 0.95;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 600px;
+            padding: 50px;
+            background: rgba(255, 252, 248, 0.85);
+            backdrop-filter: blur(12px);
+            border-radius: 30px;
+            box-shadow: var(--shadow-soft);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            animation: fadeUp 1s ease forwards;
+        }
+
+        .hero-sub {
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: var(--gold-accent);
+            font-weight: 600;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            line-height: 1.1;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 i {
+            color: var(--accent-gold);
+            font-style: italic;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            color: var(--text-light);
+            margin-bottom: 35px;
+        }
+
+        .hero-btns {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .badges {
+            display: flex;
+            gap: 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--text-light);
+            flex-wrap: wrap;
+        }
+
+        .badges span {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .badges span::before {
+            content: '✓';
+            color: var(--gold-accent);
+            font-weight: bold;
+        }
+
+        /* --- ABOUT SECTION --- */
+        .about {
+            background-color: var(--bg-cream);
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .about-img-wrapper {
+            position: relative;
+        }
+
+        .about-img {
+            width: 90%;
+            border-radius: 200px 200px 0 0;
+            box-shadow: var(--shadow-soft);
+            object-fit: cover;
+            aspect-ratio: 3/4;
+        }
+
+        .about-badge {
+            position: absolute;
+            bottom: 40px;            
+            right: 0;
+            background: var(--white);
+            padding: 20px 30px;
+            border-radius: 20px;
+            box-shadow: var(--shadow-hover);
+            text-align: center;
+            max-width: 200px;
+        }
+
+        .about-badge h4 {
+            font-size: 2rem;
+            color: var(--gold-accent);
+        }
+
+        .about-text h2 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+
+        .about-text p {
+            color: var(--text-light);
+            margin-bottom: 20px;
+            font-size: 1.05rem;
+        }
+
+        /* --- SERVICES SECTION --- */
+        .services {
+            background-color: var(--bg-blush);
+        }
+
+        .service-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+
+        .service-card {
+            background: var(--white);
+            padding: 40px 30px;
+            border-radius: 24px;
+            text-align: center;
+            box-shadow: var(--shadow-soft);
+            transition: var(--transition);
+            border: 1px solid rgba(212, 175, 55, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--accent-gold);
+            transform: scaleX(0);
+            transition: var(--transition);
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .service-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .service-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            display: inline-block;
+        }
+
+        .service-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 12px;
+        }
+
+        .service-card p {
+            font-size: 0.95rem;
+            color: var(--text-light);
+        }
+
+        /* --- WHY CHOOSE US --- */
+        .trust-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .trust-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 20px;
+            padding: 30px;
+            background: var(--white);
+            border-radius: 20px;
+            box-shadow: var(--shadow-soft);
+        }
+
+        .trust-icon {
+            background: var(--bg-blush);
+            color: var(--text-dark);
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+
+        .trust-text h4 {
+            font-size: 1.2rem;
+            margin-bottom: 8px;
+        }
+
+        .trust-text p {
+            font-size: 0.9rem;
+            color: var(--text-light);
+        }
+
+        /* --- GALLERY SECTION --- */
+        .gallery {
+            background-color: var(--bg-blush);
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            grid-auto-rows: 250px;
+            gap: 20px;
+        }
+
+        .gallery-item {
+            border-radius: 20px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.08);
+        }
+
+        .gallery-item:nth-child(1) { grid-column: span 2; grid-row: span 2; }
+        .gallery-item:nth-child(4) { grid-column: span 2; }
+
+        /* --- HOW TO ORDER --- */
+        .how-to-order {
+            background-color: var(--bg-cream);
+        }
+
+        .timeline {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .timeline-item {
+            display: flex;
+            gap: 30px;
+            margin-bottom: 40px;
+            position: relative;
+        }
+
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            left: 29px;
+            top: 60px;
+            bottom: -40px;
+            width: 2px;
+            background: dashed 2px var(--accent-gold);
+            z-index: 1;
+        }
+
+        .timeline-item:last-child::after {
+            display: none;
+        }
+
+        .timeline-number {
+            width: 60px;
+            height: 60px;
+            background: var(--text-dark);
+            color: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            flex-shrink: 0;
+            z-index: 2;
+            box-shadow: 0 0 0 10px var(--bg-cream);
+        }
+
+        .timeline-content {
+            background: var(--white);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: var(--shadow-soft);
+            width: 100%;
+        }
+
+        .timeline-content h4 {
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            color: var(--text-dark);
+        }
+
+        .pre-order-banner {
+            background: rgba(212, 175, 55, 0.05);
+            border: 1px solid var(--gold-accent);
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+            margin-top: 50px;
+            font-weight: 500;
+            color: var(--text-dark);
+        }
+
+        /* --- TESTIMONIALS --- */
+        .testimonials {
+            background: linear-gradient(to bottom, var(--bg-blush), var(--bg-cream));
+        }
+
+        .testi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .testi-card {
+            background: var(--white);
+            padding: 40px;
+            border-radius: 24px;
+            box-shadow: var(--shadow-soft);
+            position: relative;
+        }
+
+        .quote-mark {
+            font-family: 'Playfair Display', serif;
+            font-size: 5rem;
+            color: var(--accent-gold);
+            position: absolute;
+            top: 10px;
+            left: 30px;
+            opacity: 0.2;
+            line-height: 1;
+        }
+
+        .testi-card p {
+            position: relative;
+            z-index: 2;
+            font-style: italic;
+            color: var(--text-light);
+            margin-bottom: 20px;
+            margin-top: 20px;
+        }
+
+        .testi-author {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .author-info h5 {
+            font-size: 1.1rem;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+        }
+
+        .stars {
+            color: var(--gold-accent);
+            font-size: 0.9rem;
+        }
+
+        /* --- INSTA CTA --- */
+        .insta-cta {
+            text-align: center;
+            padding: 100px 20px;
+            background: var(--white);
+            position: relative;
+            border-top: 1px solid rgba(26, 26, 26, 0.05);
+        }
+
+        .insta-content h2 {
+            font-size: 3rem;
+            margin-bottom: 30px;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background-color: var(--text-dark);
+            color: var(--bg-cream);
+            padding: 80px 0 30px;
+            text-align: center;
+        }
+
+        .footer-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            color: var(--accent-gold);
+        }
+
+        .footer-desc {
+            max-width: 400px;
+            margin: 0 auto 30px;
+            color: rgba(255, 252, 248, 0.7);
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .footer-links a {
+            color: var(--bg-cream);
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent-gold);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 252, 248, 0.1);
+            padding-top: 30px;
+            font-size: 0.85rem;
+            color: rgba(255, 252, 248, 0.5);
+        }
+
+        /* --- FLOATING WHATSAPP --- */
+        .wa-float {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #25D366;
+            color: white;
+            width: 65px;
+            height: 65px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 35px;
+            box-shadow: 0 10px 25px rgba(37, 211, 102, 0.3);
+            z-index: 999;
+            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .wa-float:hover {
+            transform: scale(1.15) rotate(-10deg);
+        }
+
+        /* --- ANIMATIONS --- */
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* --- RESPONSIVE MOBILE FIXES --- */
+        @media (max-width: 992px) {
+            .hero-bg-img { width: 100%; opacity: 0.4; border-radius: 0; }
+            .hero-content { margin: 0 auto; text-align: center; }
+            .hero-btns { justify-content: center; }
+            .badges { justify-content: center; }
+            
+            .about-grid { grid-template-columns: 1fr; text-align: center; gap: 40px; }
+            .about-img { margin: 0 auto; width: 80%; }
+            .about-badge { right: 50%; transform: translateX(50%); bottom: -20px; }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: rgba(255, 252, 248, 0.95);
+                backdrop-filter: blur(10px);
+                flex-direction: column;
+                align-items: center;
+                padding: 30px 0;
+                gap: 20px;
+                box-shadow: var(--shadow-soft);
+                clip-path: polygon(0 0, 100% 0, 100% 0, 0 0);
+                transition: clip-path 0.4s ease;
+            }
+            
+            .nav-links.active {
+                clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+            }
+
+            .hamburger { display: block; }
+            
+            .hero h1 { font-size: 2.8rem; }
+            .section-header h2 { font-size: 2.2rem; }
+            
+            .gallery-grid { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 200px; }
+            .gallery-item:nth-child(1) { grid-column: span 2; grid-row: span 1; }
+            .gallery-item:nth-child(4) { grid-column: span 1; }
+            
+            .timeline-item { flex-direction: column; gap: 15px; }
+            .timeline-item::after { display: none; }
+            .timeline-number { margin: 0 auto; }
+            .timeline-content { text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="#" class="logo">The Bliss Cakkery</a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#about">About</a></li>
+                <li><a href="#services">Menu</a></li>
+                <li><a href="#gallery">Gallery</a></li>
+                <li><a href="#order">Order</a></li>
+            </ul>
+            <div class="hamburger" id="hamburger">☰</div>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <img src="https://images.unsplash.com/photo-1606890737304-57a1ca8a5b62?auto=format&fit=crop&w=1200&q=80" alt="Premium Desserts" class="hero-bg-img">
+        <div class="container">
+            <div class="hero-content">
+                <span class="hero-sub">Premium Dessert Shop</span>
+                <h1>Crafted With <i>Bliss</i> & Perfection</h1>
+                <p>Indulge in our signature brownies, authentic tiramisu, and gourmet cookies. Thoughtfully crafted in Delhi with vegan, sugar-free, and gluten-free options available.</p>
+                
+                <div class="hero-btns">
+                    <a href="https://wa.me/message/5TIO4NSAOS24B1" target="_blank" class="btn btn-primary">Order on WhatsApp</a>
+                    <a href="#services" class="btn btn-secondary">View Menu</a>
+                </div>
+                
+                <div class="badges">
+                    <span>100% Eggless</span>
+                    <span>Gluten-Free & Vegan Options</span>
+                    <span>Delivery Across Delhi & NCR</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section id="about" class="about">
+        <div class="container about-grid">
+            <div class="about-img-wrapper">
+                <img src="https://images.pexels.com/photos/7221132/pexels-photo-7221132.jpeg?auto=format&fit=crop&w=800&q=80" alt="Baker mixing ingredients" class="about-img">
+                <div class="about-badge">
+                    <h4>100%</h4>
+                    <p>Handcrafted</p>
+                </div>
+            </div>
+            <div class="about-text">
+                <span class="hero-sub">The Art of Baking</span>
+                <h2>Redefining Indulgence</h2>
+                <p>Welcome to The Bliss Cakkery. We are a premium dessert boutique dedicated to elevating your everyday cravings and special celebrations with unparalleled taste and uncompromising quality.</p>
+                <p>From our rich, fudgy brownies to delicate tiramisu layers, every dessert is a piece of edible art. We take pride in catering to diverse palates with our specialized sugar-free, gluten-free, and vegan offerings—proving that mindful eating can still be decadently luxurious.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="services" class="services">
+        <div class="container">
+            <div class="section-header">
+                <span class="hero-sub">Our Menu</span>
+                <h2>Signature Offerings</h2>
+                <p>Discover our range of artisanal bakes, meticulously crafted for every craving and lifestyle.</p>
+            </div>
+            
+            <div class="service-grid">
+                <div class="service-card">
+                    <span class="service-icon">🍫</span>
+                    <h3>Decadent Brownies</h3>
+                    <p>Rich, fudgy, and intensely chocolatey. Baked to perfection with premium couverture chocolate.</p>
+                </div>
+                <div class="service-card">
+                    <span class="service-icon">☕</span>
+                    <h3>Authentic Tiramisu</h3>
+                    <p>Classic Italian indulgence featuring espresso-soaked layers and cloud-like mascarpone cream.</p>
+                </div>
+                <div class="service-card">
+                    <span class="service-icon">🍪</span>
+                    <h3>Gourmet Cookies</h3>
+                    <p>Chunky, chewy, and loaded with flavor. Perfect for gifting or treating yourself.</p>
+                </div>
+                <div class="service-card">
+                    <span class="service-icon">🌿</span>
+                    <h3>Mindful Bakes</h3>
+                    <p>Enjoy our guilt-free range featuring specialized Vegan, Gluten-Free, and Sugar-Free options.</p>
+                </div>
+            </div>
+            
+            <div style="text-align: center;">
+                <a href="https://wa.me/message/5TIO4NSAOS24B1" target="_blank" class="btn btn-primary">Place Your Order →</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="container">
+        <div class="section-header">
+            <span class="hero-sub">The Bliss Promise</span>
+            <h2>Baked to Perfection</h2>
+        </div>
+        
+        <div class="trust-grid">
+            <div class="trust-item">
+                <div class="trust-icon">✨</div>
+                <div class="trust-text">
+                    <h4>100% Eggless</h4>
+                    <p>Flawless textures and rich flavors across our entire dessert menu.</p>
+                </div>
+            </div>
+            <div class="trust-item">
+                <div class="trust-icon">🌱</div>
+                <div class="trust-text">
+                    <h4>Dietary Inclusive</h4>
+                    <p>Dedicated options for sugar-free, vegan, and gluten-free diets.</p>
+                </div>
+            </div>
+            <div class="trust-item">
+                <div class="trust-icon">🚕</div>
+                <div class="trust-text">
+                    <h4>Seamless Delivery</h4>
+                    <p>Carefully delivered directly to your doorstep across Delhi and NCR.</p>
+                </div>
+            </div>
+            <div class="trust-item">
+                <div class="trust-icon">🤍</div>
+                <div class="trust-text">
+                    <h4>Premium Quality</h4>
+                    <p>Made with top-tier ingredients for an unforgettable boutique experience.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="gallery" class="gallery">
+        <div class="container">
+            <div class="section-header">
+                <span class="hero-sub">Portfolio</span>
+                <h2>Aesthetic Creations</h2>
+            </div>
+            
+            <div class="gallery-grid">
+                <div class="gallery-item"><img src="https://images.unsplash.com/photo-1606890737304-57a1ca8a5b62?auto=format&fit=crop&w=600&q=80" alt="Fudgy Brownies"></div>
+                <div class="gallery-item"><img src="https://images.unsplash.com/photo-1499636136210-6f4ee915583e?auto=format&fit=crop&w=400&q=80" alt="Gourmet Cookies"></div>
+                <div class="gallery-item"><img src="https://images.pexels.com/photos/20586637/pexels-photo-20586637.jpeg?auto=format&fit=crop&w=400&q=80" alt="Tiramisu"></div>
+                <div class="gallery-item"><img src="https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=600&q=80" alt="Gift Hampers"></div>
+                <div class="gallery-item"><img src="https://images.unsplash.com/photo-1557308536-ee471ef2c390?auto=format&fit=crop&w=400&q=80" alt="Baking Details"></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="order" class="how-to-order">
+        <div class="container">
+            <div class="section-header">
+                <span class="hero-sub">The Process</span>
+                <h2>How To Place An Order</h2>
+            </div>
+            
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-number">1</div>
+                    <div class="timeline-content">
+                        <h4>Explore & Consult</h4>
+                        <p>Browse our menu options and reach out via WhatsApp. Let us know your dietary preferences (Vegan, GF, Sugar-free) and desired desserts.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-number">2</div>
+                    <div class="timeline-content">
+                        <h4>Confirmation & Booking</h4>
+                        <p>Once your dessert box is finalized, complete your payment to secure your order in our baking schedule.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-number">3</div>
+                    <div class="timeline-content">
+                        <h4>Prompt Delivery</h4>
+                        <p>Sit back and relax. We arrange careful, timely delivery of your fresh bakes anywhere across Delhi and NCR.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="pre-order-banner">
+                <span style="font-size: 1.2rem; margin-right: 10px;">🕒</span>
+                <strong>Please Note:</strong> To ensure the highest quality, we require all orders to be placed <strong>1 day prior</strong>.
+            </div>
+        </div>
+    </section>
+
+    <section class="testimonials">
+        <div class="container">
+            <div class="section-header">
+                <span class="hero-sub">Kind Words</span>
+                <h2>Client Diaries</h2>
+            </div>
+            
+            <div class="testi-grid">
+                <div class="testi-card">
+                    <div class="quote-mark">“</div>
+                    <p>Absolutely the best tiramisu I've had in Delhi! The fact that it is completely eggless blows my mind. The packaging was so premium too.</p>
+                    <div class="testi-author">
+                        <div class="author-info">
+                            <h5>— Neha S.</h5>
+                            <div class="stars">★★★★★</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="testi-card">
+                    <div class="quote-mark">“</div>
+                    <p>I ordered the sugar-free and gluten-free brownies for a family gathering, and nobody could tell the difference. They were incredibly rich and fudgy!</p>
+                    <div class="testi-author">
+                        <div class="author-info">
+                            <h5>— Rohan M.</h5>
+                            <div class="stars">★★★★★</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="testi-card">
+                    <div class="quote-mark">“</div>
+                    <p>Seamless ordering process on WhatsApp and the delivery was right on time. The assorted cookie box is now my go-to gift for friends.</p>
+                    <div class="testi-author">
+                        <div class="author-info">
+                            <h5>— Aditi V.</h5>
+                            <div class="stars">★★★★★</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="insta-cta">
+        <div class="container insta-content">
+            <span class="hero-sub" style="color: var(--text-dark);">Join Our Community</span>
+            <h2>Follow Our Sweet Journey</h2>
+            <p style="margin-bottom: 30px; font-size: 1.1rem; color: var(--text-light);">Join over 500+ dessert lovers. Daily baking stories, new drops, and behind-the-scenes magic.</p>
+            <a href="https://instagram.com/theblisscakkery" target="_blank" class="btn btn-primary">@TheBlissCakkery</a>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-logo">The Bliss Cakkery</div>
+            <p class="footer-desc">Premium Eggless Bakery & Dessert Shop.<br>Delivering across Delhi & NCR.</p>
+            
+            <div class="footer-links">
+                <a href="#about">About</a>
+                <a href="#services">Menu</a>
+                <a href="#gallery">Portfolio</a>
+                <a href="#order">Order</a>
+            </div>
+            
+            <div class="footer-bottom">
+                &copy; 2026 The Bliss Cakkery. Designed with elegance.
+            </div>
+        </div>
+    </footer>
+
+    <a href="https://wa.me/message/5TIO4NSAOS24B1" class="wa-float" target="_blank" title="Chat on WhatsApp">
+        <svg xmlns="http://www.w3.org/2000/svg" width="35" height="35" fill="currentColor" viewBox="0 0 16 16">
+            <path d="M13.601 2.326A7.854 7.854 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.933 7.933 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.898 7.898 0 0 0 13.6 2.326zM7.994 14.521a6.573 6.573 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.557 6.557 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592zm3.615-4.934c-.197-.099-1.17-.578-1.353-.646-.182-.065-.315-.099-.445.099-.133.197-.513.646-.627.775-.114.133-.232.148-.43.05-.197-.1-.836-.308-1.592-.985-.59-.525-.985-1.175-1.103-1.372-.114-.198-.011-.304.088-.403.087-.088.197-.232.296-.346.1-.114.133-.198.198-.33.065-.134.034-.248-.015-.347-.05-.099-.445-1.076-.612-1.47-.16-.389-.323-.335-.445-.34-.114-.007-.247-.007-.38-.007a.729.729 0 0 0-.529.247c-.182.198-.691.677-.691 1.654 0 .977.71 1.916.81 2.049.098.133 1.394 2.132 3.383 2.992.47.205.84.326 1.129.418.475.152.904.129 1.246.08.38-.058 1.171-.48 1.338-.943.164-.464.164-.86.114-.943-.049-.084-.182-.133-.38-.232z"/>
+        </svg>
+    </a>
+
+    <script>
+        const hamburger = document.getElementById('hamburger');
+        const navLinks = document.getElementById('navLinks');
+
+        hamburger.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            if (navLinks.classList.contains('active')) {
+                hamburger.innerHTML = '✕'; 
+            } else {
+                hamburger.innerHTML = '☰'; 
+            }
+        });
+
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+                hamburger.innerHTML = '☰';
+            });
+        });
+    </script>
+</body>
+</html>
